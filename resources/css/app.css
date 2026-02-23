@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@plugin "daisyui";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source "../../vendor/robsontenorio/mary/src/View/Components/**/*.php";
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    
+    /* Palette 100% Orange / Jaune / Noir */
+    --color-primary: #f59e0b;    /* Orange vibrant */
+    --color-primary-content: #000000;
+    --color-accent: #fbbf24;     /* Jaune ambré */
+    --color-base-100: #050505;   /* Noir profond (fond) */
+    --color-base-200: #121212;   /* Gris charbon (cartes) */
+    --color-base-300: #1a1a1a;   /* Bordures */
+}
+
+@layer base {
+    body {
+        @apply bg-[#050505] text-gray-100 antialiased;
+        /* On retire tout gradient bleu, juste une lueur orange très diffuse en haut */
+        background-image: radial-gradient(at 50% -20%, rgba(245, 158, 11, 0.1) 0px, transparent 50%);
+        background-attachment: fixed;
+    }
+}
+
+/* Animation subtile pour les boutons néon */
+.btn-glow {
+    @apply transition-all duration-300;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+}
+.btn-glow:hover {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+    transform: translateY(-1px);
+}
+
+.border-gradient:hover {
+    border-color: rgba(245, 158, 11, 0.6);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.1);
+}
+@layer components {
+    /* Texte en dégradé */
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-orange-500;
+    }
+
+    /* Bouton avec dégradé et lueur */
+    .btn-gradient {
+        @apply px-6 py-2 text-sm font-bold rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 text-black 
+               transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] active:scale-95 flex items-center justify-center gap-2;
+    }
+
+    /* Carte avec effet de profondeur */
+    .card-hover {
+        @apply bg-[#111111] border border-amber-500/10 rounded-2xl overflow-hidden transition-all duration-300 
+               hover:border-amber-500/40 hover:shadow-[0_0_30px_rgba(0,0,0,0.5)];
+    }
+}
